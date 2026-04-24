@@ -1,0 +1,18 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: mcp-demo-http-sse
+  ai:
+    mcp:
+      server:
+        name: weather-mcp-server
+        # 下面两个地址是默认值
+        sse-endpoint: /sse
+        sse-message-endpoint: /mcp/message
+
+logging:
+  level:
+    root: INFO
+    io.modelcontextprotocol: DEBUG
+    com.david.mcpdemohttpsse: DEBUG
