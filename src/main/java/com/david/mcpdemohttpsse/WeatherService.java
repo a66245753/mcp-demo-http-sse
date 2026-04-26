@@ -17,4 +17,11 @@ public class WeatherService {
         String weatherText = weathers[ThreadLocalRandom.current().nextInt(weathers.length)];
         return "location=%s,temperature=%d°C,weatherText=%s".formatted(location, temperature, weatherText);
     }
+
+    @Tool(name = "geo_query", description = "根据地名，返回该位置的模拟经纬度坐标")
+    public String geoQuery(@ToolParam(description = "地名", required = true) String location) {
+        double longitude = ThreadLocalRandom.current().nextDouble(-180, 180);
+        double latitude = ThreadLocalRandom.current().nextDouble(-90, 90);
+        return "location=%s,longitude=%.4f,latitude=%.4f".formatted(location, longitude, latitude);
+    }
 }
